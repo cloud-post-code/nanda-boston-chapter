@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from domain.models import JoinRequest
-from services.registry import ActionError, Ctx, NoInput, action
+from services.registry import Ctx, NoInput, action
 from services.views import iso
 
 
@@ -24,10 +24,9 @@ def record(db: Session, name: str, email: str, source: str) -> bool:
     "list_join_requests",
     "Organisers only: people who left their name and email on the public site, newest first.",
     read_only=True,
+    admin_only=True,
 )
 def list_join_requests(ctx: Ctx, _: NoInput) -> dict[str, Any]:
-    if ctx.member.role != "admin":
-        raise ActionError("admin_only", "Only chapter organisers can see join requests.", 403)
     rows = ctx.db.scalars(select(JoinRequest).order_by(JoinRequest.id.desc()))
     requests = [
         {"name": r.name, "email": r.email, "source": r.source, "joined_at": iso(r.created_at)}

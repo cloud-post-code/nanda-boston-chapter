@@ -181,6 +181,23 @@ def connect() -> Callable[[httpx.Client], dict[str, Any]]:
     return make
 
 
+@pytest.fixture(scope="session")
+def organiser(app_url: str) -> Iterator[tuple[httpx.Client, str]]:
+    """The chapter organiser (admin): a signed-in client and their agent's MCP address."""
+    client = httpx.Client(base_url=app_url, timeout=10)
+    body = {"email": "organiser@example.com", "password": "correct horse battery"}
+    if (
+        client.post("/api/auth/sign-up", json={**body, "name": "Olive Organiser"}).status_code
+        == 409
+    ):
+        assert client.post("/api/auth/sign-in", json=body).status_code == 200
+    made = client.post("/api/agent-connections", json={"label": "Claude"}).json()
+    bearer = {"authorization": f"Bearer {made['token']}"}
+    assert client.post("/api/actions/whoami", json={}, headers=bearer).status_code == 200
+    yield client, made["mcp_url"]
+    client.close()
+
+
 class Mcp:
     """Drives the chapter's MCP endpoint with the official MCP client SDK."""
 

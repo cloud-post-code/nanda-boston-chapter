@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CalendarDays, Plus } from 'lucide-react'
 import { count } from '@/lib/format'
+import { useSession } from '@/context/session-context'
 import { useActionQuery } from '@/hooks/use-action'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -16,6 +17,8 @@ import { EventCard } from './event-card'
 export function EventsPage() {
   const [includePast, setIncludePast] = useState(false)
   const [creating, setCreating] = useState(false)
+  // Only organisers create events; the server enforces it too.
+  const isAdmin = useSession().member.role === 'admin'
   const { data } = useActionQuery('list_events', { include_past: includePast })
 
   return (
@@ -25,10 +28,12 @@ export function EventsPage() {
         title='Events'
         description='Find a gathering, meet the chapter, and take part.'
       >
-        <Button onClick={() => setCreating(true)}>
-          <Plus aria-hidden='true' />
-          Create Event
-        </Button>
+        {isAdmin && (
+          <Button onClick={() => setCreating(true)}>
+            <Plus aria-hidden='true' />
+            Create Event
+          </Button>
+        )}
       </PageHeader>
 
       <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
@@ -57,7 +62,11 @@ export function EventsPage() {
           <EmptyState
             icon={CalendarDays}
             title={includePast ? 'No events yet' : 'No upcoming events'}
-            description='Be the first to create an event for the chapter!'
+            description={
+              isAdmin
+                ? 'Create the first event for the chapter.'
+                : 'Events from the chapter organisers appear here.'
+            }
           />
         </Card>
       ) : (
@@ -70,7 +79,7 @@ export function EventsPage() {
         </ul>
       )}
 
-      {creating && <CreateEventDialog onClose={() => setCreating(false)} />}
+      {isAdmin && creating && <CreateEventDialog onClose={() => setCreating(false)} />}
     </Main>
   )
 }

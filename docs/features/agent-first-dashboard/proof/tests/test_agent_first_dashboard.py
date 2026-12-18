@@ -148,12 +148,14 @@ def test_revoking_the_only_agent_locks_the_dashboard_again(dashboard_url, page, 
     expect(page).to_have_url(re.compile(r"/hub$"))
 
 
-def test_every_module_page_shows_what_the_agent_created(dashboard_url, page, mcp):
+def test_every_module_page_shows_what_the_agent_created(dashboard_url, page, mcp, organiser):
     url = unlocked_member(page, dashboard_url, mcp)
     tag = uuid.uuid4().hex[:6]
     mcp.call(url, "register_startup", {"name": f"Startup {tag}", "stage": "seed"})
     mcp.call(
-        url, "create_event", {"title": f"Event {tag}", "starts_at": "2031-05-01T18:00:00-04:00"}
+        organiser[1],
+        "create_event",
+        {"title": f"Event {tag}", "starts_at": "2031-05-01T18:00:00-04:00"},
     )
     mcp.call(url, "create_group", {"name": f"Group {tag}"})
     mcp.call(url, "create_poll", {"question": f"Poll {tag}?", "options": ["Yes", "No"]})

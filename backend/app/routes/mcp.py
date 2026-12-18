@@ -7,7 +7,7 @@ from fastapi import APIRouter, Header, Request
 from fastapi.responses import JSONResponse, Response
 
 from routes.deps import Config, Db, agent_ctx, bearer_token
-from services.registry import ACTIONS, MEMBER_TEXT_NOTICE, ActionError, Ctx, run_action
+from services.registry import MEMBER_TEXT_NOTICE, ActionError, Ctx, actions_for, run_action
 
 router = APIRouter(tags=["mcp"])
 
@@ -21,7 +21,7 @@ INSTRUCTIONS = (
 )
 
 
-def _tools() -> list[dict[str, Any]]:
+def _tools(ctx: Ctx) -> list[dict[str, Any]]:
     return [
         {
             "name": a.name,
@@ -30,7 +30,7 @@ def _tools() -> list[dict[str, Any]]:
             "inputSchema": a.schema(),
             "annotations": {"readOnlyHint": a.read_only, "openWorldHint": False},
         }
-        for a in ACTIONS.values()
+        for a in actions_for(ctx.member)
     ]
 
 
@@ -73,7 +73,7 @@ def _dispatch(ctx: Ctx, method: str, params: dict[str, Any]) -> dict[str, Any] |
     if method == "ping":
         return {}
     if method == "tools/list":
-        return {"tools": _tools()}
+        return {"tools": _tools(ctx)}
     if method == "tools/call":
         return _call_tool(ctx, params)
     return None

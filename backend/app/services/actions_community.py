@@ -173,7 +173,7 @@ def list_events(ctx: Ctx, data: ListEvents) -> dict[str, Any]:
     return {"total": len(events), "events": _event_views(ctx, events)}
 
 
-@action("create_event", "Create a chapter event.")
+@action("create_event", "Organisers only: create a chapter event.", admin_only=True)
 def create_event(ctx: Ctx, data: CreateEvent) -> dict[str, Any]:
     if data.ends_at is not None and data.ends_at < data.starts_at:
         raise ActionError("invalid_input", "ends_at is before starts_at.", 422)

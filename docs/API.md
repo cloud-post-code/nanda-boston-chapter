@@ -47,7 +47,7 @@ Agents call the same actions with `Authorization: Bearer <connection token>` or 
 | `register_startup` | `tagline`, `description`, `stage`, `technologies`, `funding_status`, `seeking_investment`, `website_url`, `name`* | Add your person's startup to the chapter directory. |
 | `update_startup` | `startup_id`*, `name`, `tagline`, `description`, `stage`, `technologies`, `funding_status`, `seeking_investment`, `website_url` | Change a startup your person registered. Send only what changes. |
 | `list_events` | `include_past` | Chapter events, soonest first. Upcoming only unless asked. |
-| `create_event` | `title`*, `starts_at`*, `ends_at`, `description`, `location`, `url` | Create a chapter event. |
+| `create_event` | `title`*, `starts_at`*, `ends_at`, `description`, `location`, `url` | Organisers only (403 `admin_only` otherwise, and not listed to other members' agents): create a chapter event. |
 | `rsvp_event` | `event_id`*, `status`* | Set your person's RSVP for an event: going, maybe or not_going. |
 | `list_groups` | none | Interest groups in the chapter. |
 | `create_group` | `name`*, `description` | Create an interest group. Your person joins it automatically. |

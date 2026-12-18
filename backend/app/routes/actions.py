@@ -5,14 +5,14 @@ from typing import Any
 from fastapi import APIRouter, Body
 
 from routes.deps import Caller
-from services.registry import ACTIONS, MEMBER_TEXT_NOTICE, run_action
+from services.registry import MEMBER_TEXT_NOTICE, actions_for, run_action
 
 router = APIRouter(prefix="/api/actions", tags=["actions"])
 
 
 @router.get("")
 def list_actions(ctx: Caller) -> dict[str, Any]:
-    return {"actions": [a.describe() for a in ACTIONS.values()]}
+    return {"actions": [a.describe() for a in actions_for(ctx.member)]}
 
 
 @router.post("/{name}")

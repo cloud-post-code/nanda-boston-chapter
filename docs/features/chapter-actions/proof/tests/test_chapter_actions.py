@@ -122,16 +122,17 @@ def test_startups_register_filter_and_owner_only_edit(pair, mcp):
     assert ok.json()["tagline"] == "Robots for docks" and ok.json()["stage"] == "seed"
 
 
-def test_events_create_list_and_rsvp(pair, mcp):
-    (asker, asker_url, _), (helper, helper_url, _) = pair
+def test_events_create_list_and_rsvp(pair, organiser, mcp):
+    (asker, _, _), (helper, helper_url, _) = pair
+    admin, admin_url = organiser  # only organisers create events
     start = (datetime.now(UTC) + timedelta(days=7)).isoformat()
     past = (datetime.now(UTC) - timedelta(days=7)).isoformat()
     event = mcp.call(
-        asker_url,
+        admin_url,
         "create_event",
         {"title": "Kickoff night", "starts_at": start, "location": "Kendall Sq"},
     )
-    act(asker, "create_event", {"title": "Old meetup", "starts_at": past})
+    act(admin, "create_event", {"title": "Old meetup", "starts_at": past})
     upcoming = act(helper, "list_events").json()["events"]
     assert "Kickoff night" in [e["title"] for e in upcoming]
     assert "Old meetup" not in [e["title"] for e in upcoming]
@@ -142,7 +143,7 @@ def test_events_create_list_and_rsvp(pair, mcp):
     assert changed["rsvp_counts"] == {"going": 1} and changed["my_rsvp"] == "going"
     seen = next(e for e in act(asker, "list_events").json()["events"] if e["id"] == event["id"])
     assert seen["rsvp_counts"] == {"going": 1} and seen["my_rsvp"] is None
-    naive = act(asker, "create_event", {"title": "No zone", "starts_at": "2030-01-01T10:00:00"})
+    naive = act(admin, "create_event", {"title": "No zone", "starts_at": "2030-01-01T10:00:00"})
     assert naive.status_code == 422
 
 

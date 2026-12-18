@@ -73,6 +73,13 @@ Plain HTML, CSS and JS in `site/`, no build step. The app serves it
 
 The Agent Hub is `/hub`. The dashboard links to `/` with a full page load.
 
+## Organiser-only actions
+
+An action registered with `admin_only=True` runs only for members whose role is
+`admin` (set from `ADMIN_EMAILS` at sign-up) and is omitted from the MCP tool list
+and `GET /api/actions` for everyone else. Today: `create_event` and
+`list_join_requests`.
+
 ## Static site (GitHub Pages)
 
 `scripts/build_static_site.py` builds a static-only copy of the landing page from
