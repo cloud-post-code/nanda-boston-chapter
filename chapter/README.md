@@ -11,7 +11,8 @@ the signed brief and NANDA Index registration. The member app stores each member
 
 ## Railway
 
-- Root directory `chapter`, config file `chapter/railway.json`.
+- Defined as the `chapter` service in `.railway/railway.ts`; deployed with
+  `railway up ./chapter --path-as-root --service chapter`.
 - One replica, a volume mounted at `/data` (the state is SQLite: single writer).
 - Variables: see `.env.example`. Set `CHAPTER_SEED_PASSPHRASE` before the first boot.
 - After the first boot read the DID from `/health` and set `CHAPTER_EXPECT_DID`.

@@ -27,7 +27,10 @@
 # Project config.
 !Dockerfile
 !.dockerignore
-!railway.json
+!.railway/
+!.railway/railway.ts
+!package.json
+!package-lock.json
 !pytest.ini
 !ruff.toml
 !mypy.ini

@@ -21,6 +21,8 @@ COPY backend/migrations ./migrations
 COPY backend/app ./app
 COPY site ./site
 COPY --from=web /web/dist ./dist
+# Served files must be readable by the unprivileged user, whatever their mode was on disk.
+RUN chmod -R a+rX /srv/site /srv/dist
 USER app
 EXPOSE 8000
 # Migrate, then serve. Railway terminates TLS, so trust its forwarded headers.

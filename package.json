@@ -1,0 +1,8 @@
+{
+  "name": "nanda-boston-chapter",
+  "private": true,
+  "description": "Tooling for the Railway configuration in .railway/railway.ts",
+  "devDependencies": {
+    "railway": "3.26.0"
+  }
+}

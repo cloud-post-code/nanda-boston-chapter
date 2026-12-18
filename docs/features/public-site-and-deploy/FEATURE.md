@@ -6,10 +6,10 @@ The static Boston landing page, the chapter node, and the configuration that sta
 ## Desired Behavior
 - The landing page renders hero, about, join-with-your-agent, events, council (placeholders), why join and FAQ, without calling the API.
 - Join and sign-in links are plain links to `/sign-up` and `/sign-in` on the same site, and work with JavaScript off.
-- The repo carries a Dockerfile and `railway.json` for the app (which includes the landing page) and the chapter node; the chapter node is `nanda-chapter-kit` at a pinned commit.
+- The repo carries a Dockerfile for the app (which includes the landing page) and the chapter node, and one `.railway/railway.ts` describing both services, Postgres and the volume; the chapter node is `nanda-chapter-kit` at a pinned commit.
 
 ## Scope
-- `site/`, `chapter/`, root `Dockerfile` and `railway.json`, deployment section of `README.md`.
+- `site/`, `chapter/`, root `Dockerfile`, `.railway/railway.ts`, deployment section of `README.md`.
 
 ## Non-Goals
 - Running the deployment (needs the owner's go-ahead).

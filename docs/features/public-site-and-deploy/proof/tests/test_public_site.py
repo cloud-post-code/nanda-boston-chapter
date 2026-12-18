@@ -1,6 +1,5 @@
 """Browser proof: the landing page needs no API, and each service is packaged for Railway."""
 
-import json
 import re
 from pathlib import Path
 from urllib.parse import urlparse
@@ -66,19 +65,26 @@ def test_site_is_usable_on_a_phone(site_url, browser):
 
 
 def test_each_service_is_packaged_for_railway():
-    for service in ("", "chapter"):
-        folder = ROOT / service
-        config = json.loads((folder / "railway.json").read_text())
-        assert config["build"]["builder"] == "DOCKERFILE"
-        assert config["deploy"]["healthcheckPath"].startswith("/")
-        assert (folder / config["build"]["dockerfilePath"]).is_file()
+    plan = (ROOT / ".railway" / "railway.ts").read_text()
+    for name in (
+        'postgres("Postgres")',
+        'service("app"',
+        'service("chapter"',
+        '"/data": chapterData',
+    ):
+        assert name in plan, name
+    assert plan.count('healthcheck: "/health"') == 2
+    assert "DATABASE_URL: db.env.DATABASE_URL" in plan
+    for folder in (ROOT, ROOT / "chapter"):
+        assert (folder / "Dockerfile").is_file()
+        assert not (folder / "railway.json").exists(), "Railway no longer reads railway.json"
     chapter = (ROOT / "chapter" / "Dockerfile").read_text()
     assert re.search(r"KIT_COMMIT=[0-9a-f]{40}\b", chapter), (
         "chapter kit must be pinned to a commit"
     )
     app = (ROOT / "Dockerfile").read_text()
     assert "COPY site ./site" in app and "SITE_DIR=/srv/site" in app
-    assert not (ROOT / "site" / "railway.json").exists(), "the landing page ships inside the app"
+    assert "chmod -R a+rX /srv/site /srv/dist" in app, "served files must be world-readable"
 
 
 def test_upcoming_events_show_the_2027_kickoff(site_url, page):

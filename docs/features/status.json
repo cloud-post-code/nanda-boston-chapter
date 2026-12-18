@@ -53,8 +53,8 @@
       "feature_dir": "docs/features/public-site-and-deploy",
       "proof": "docs/features/public-site-and-deploy/PROOF.md",
       "priority": 7,
-      "status": "blocked",
-      "notes": "Proof 6/6 and gate PASS. Evaluator BLOCKED: the two Docker images (app with landing page, chapter node) were never built (Docker not running) and nothing is deployed."
+      "status": "passing",
+      "notes": "Proof 7/7, gate PASS, evaluator PASS. Both images built and deployed on Railway 2026-12-18; live landing page, sign-up page, gates, skill file and chapter node /health checked read-only. No live member has signed up yet."
     },
     {
       "id": "single-site",
@@ -62,7 +62,7 @@
       "proof": "docs/features/single-site/PROOF.md",
       "priority": 8,
       "status": "passing",
-      "notes": "Proof 6/6 in Chromium against one app process, gate PASS, evaluator PASS. The combined Docker image is unbuilt (tracked under public-site-and-deploy)."
+      "notes": "Proof 8/8 in Chromium against one app process, gate PASS, evaluator PASS. Live on Railway."
     }
   ]
 }

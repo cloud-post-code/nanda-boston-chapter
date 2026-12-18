@@ -51,17 +51,24 @@ Each feature's contract and proof live in `docs/features/<feature>/`.
 
 ## Deploy on Railway
 
-One project, three services. Nothing here deploys by itself.
+One project, three services (`Postgres`, `app`, `chapter`), described in
+`.railway/railway.ts`. Railway no longer reads `railway.json` for new services.
 
-1. **Postgres**: add Railway's Postgres.
-2. **app**: service from this repo, root directory `/`, config file `railway.json`.
-   Variables: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `APP_URL` (its public https
-   URL), `CHAPTER_NODE_URL`, `ADMIN_EMAILS`, optional `MUSE_URL`,
-   `INSTINCT_URL`. Migrations run on start. This one service is the whole
-   website; the landing page in `site/` is built into its image.
-3. **chapter**: service from this repo, root directory `chapter`, config file
-   `chapter/railway.json`, a volume at `/data`, one replica. Variables in
-   `chapter/.env.example`. See `chapter/README.md`.
+```bash
+npm install                                   # once: the config file's SDK
+railway link                                  # project nanda-boston-chapter
+railway config plan                           # preview changes to services and variables
+railway config apply                          # make them
+railway up --service app                      # deploy the website from this folder
+railway up ./chapter --path-as-root --service chapter
+```
+
+- **app** is the whole website; the landing page in `site/` is built into its image.
+  Migrations run on start.
+- **chapter** keeps its state on the `chapter-data` volume at `/data`, one replica.
+- Set by hand in Railway when needed (the config file leaves them alone): `ADMIN_EMAILS`,
+  `MUSE_URL`, `INSTINCT_URL` on app; `COUNCIL_REVIEWERS`, `CHAPTER_EXPECT_DID`,
+  `CONTACT_EMAIL` on chapter.
 
 Then attach domains, and register the chapter node on the NANDA Index
 (`nanda-chapter index register`, DNS TXT challenge, `index verify`).
