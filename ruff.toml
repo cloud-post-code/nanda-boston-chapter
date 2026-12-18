@@ -1,0 +1,13 @@
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend", "backend/migrations/versions"]
+src = ["backend/app"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "C90"]
+
+[lint.mccabe]
+max-complexity = 8
+
+[lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Body", "fastapi.Depends", "fastapi.Header", "fastapi.Cookie"]

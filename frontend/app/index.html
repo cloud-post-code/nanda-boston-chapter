@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Project NANDA Boston — Members</title>
+    <meta name="title" content="Project NANDA Boston — Members" />
+    <meta
+      name="description"
+      content="The member dashboard of the Project NANDA Boston chapter. Connect your AI agent once and use the chapter through it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Project NANDA Boston — Members" />
+    <meta
+      property="og:description"
+      content="The member dashboard of the Project NANDA Boston chapter. Connect your AI agent once and use the chapter through it."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="theme-color" content="#070b1d" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      // A page from before a release points at scripts that are gone: reload once for the new one.
+      ;(function () {
+        function recover() {
+          if (sessionStorage.getItem('reloaded-for-release')) return
+          sessionStorage.setItem('reloaded-for-release', '1')
+          location.reload()
+        }
+        addEventListener(
+          'error',
+          function (event) {
+            if (event.target && event.target.tagName === 'SCRIPT') recover()
+          },
+          true
+        )
+        addEventListener('vite:preloadError', recover)
+        addEventListener('load', function () {
+          setTimeout(function () {
+            sessionStorage.removeItem('reloaded-for-release')
+          }, 5000)
+        })
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

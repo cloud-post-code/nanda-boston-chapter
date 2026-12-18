@@ -1,0 +1,55 @@
+# Ignore everything by default.
+*
+
+# Repo metadata and docs.
+!.gitignore
+!README*
+!agent.md
+!docs/
+!docs/**
+
+# Source trees.
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!site/
+!site/**
+!chapter/
+!chapter/**
+!tests/
+!tests/**
+!scripts/
+!scripts/**
+!.vscode/
+!.vscode/tasks.json
+
+# Project config.
+!Dockerfile
+!.dockerignore
+!railway.json
+!pytest.ini
+!ruff.toml
+!mypy.ini
+!conftest.py
+!.env.example
+!**/.env.example
+
+# Local-only and generated artifacts.
+.env
+.env.*
+!.env.example
+!**/.env.example
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.db
+*.sqlite3
+.DS_Store
+test-results/
+playwright-report/

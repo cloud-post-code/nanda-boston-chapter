@@ -1,0 +1,68 @@
+{
+  "features": [
+    {
+      "id": "build-api-layer",
+      "feature_dir": "docs/features/build-api-layer",
+      "proof": "docs/features/build-api-layer/PROOF.md",
+      "priority": 1,
+      "status": "passing",
+      "notes": "Proof 8/8, gate PASS, evaluator PASS (2026-12-18)."
+    },
+    {
+      "id": "build-frontend-skeleton",
+      "feature_dir": "docs/features/build-frontend-skeleton",
+      "proof": "docs/features/build-frontend-skeleton/PROOF.md",
+      "priority": 2,
+      "status": "passing",
+      "notes": "Proof 4/4 in Chromium against the built dashboard, gate PASS, evaluator PASS."
+    },
+    {
+      "id": "build-data-model",
+      "feature_dir": "docs/features/build-data-model",
+      "proof": "docs/features/build-data-model/PROOF.md",
+      "priority": 3,
+      "status": "passing",
+      "notes": "Proof 4/4 on SQLite and PostgreSQL 14, gate PASS, evaluator PASS. Not yet run on Railway Postgres."
+    },
+    {
+      "id": "agent-gateway",
+      "feature_dir": "docs/features/agent-gateway",
+      "proof": "docs/features/agent-gateway/PROOF.md",
+      "priority": 4,
+      "status": "passing",
+      "notes": "Proof 11/11 with the official MCP client SDK, gate PASS, evaluator PASS. Real Claude/ChatGPT connector UIs untested until there is a public HTTPS URL."
+    },
+    {
+      "id": "chapter-actions",
+      "feature_dir": "docs/features/chapter-actions",
+      "proof": "docs/features/chapter-actions/PROOF.md",
+      "priority": 5,
+      "status": "passing",
+      "notes": "Proof 8/8, gate PASS, evaluator PASS."
+    },
+    {
+      "id": "agent-first-dashboard",
+      "feature_dir": "docs/features/agent-first-dashboard",
+      "proof": "docs/features/agent-first-dashboard/PROOF.md",
+      "priority": 6,
+      "status": "passing",
+      "notes": "Proof 7/7 in Chromium, gate PASS, evaluator PASS. Muse/Instinct launch links are configuration, untested."
+    },
+    {
+      "id": "public-site-and-deploy",
+      "feature_dir": "docs/features/public-site-and-deploy",
+      "proof": "docs/features/public-site-and-deploy/PROOF.md",
+      "priority": 7,
+      "status": "blocked",
+      "notes": "Proof 6/6 and gate PASS. Evaluator BLOCKED: the two Docker images (app with landing page, chapter node) were never built (Docker not running) and nothing is deployed."
+    },
+    {
+      "id": "single-site",
+      "feature_dir": "docs/features/single-site",
+      "proof": "docs/features/single-site/PROOF.md",
+      "priority": 8,
+      "status": "passing",
+      "notes": "Proof 6/6 in Chromium against one app process, gate PASS, evaluator PASS. The combined Docker image is unbuilt (tracked under public-site-and-deploy)."
+    }
+  ]
+}
