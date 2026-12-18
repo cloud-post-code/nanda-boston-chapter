@@ -69,8 +69,8 @@
       "feature_dir": "docs/features/static-join-site",
       "proof": "docs/features/static-join-site/PROOF.md",
       "priority": 9,
-      "status": "in_progress",
-      "notes": ""
+      "status": "passing",
+      "notes": "Proof 7/7 (API, cross-origin browser join, dashboard page), gate PASS, evaluator PASS. Live: static site on GitHub Pages, app on Railway with schema 0002; cross-site call checked from the Pages origin with an invalid email. No real join has been submitted live yet."
     }
   ]
 }
