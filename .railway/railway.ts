@@ -1,6 +1,6 @@
 // Railway project for the Boston chapter. Preview: `railway config plan`. Apply: `railway config apply`.
 // Code is uploaded with `railway up` (see README), so services declare no source here.
-import { defineRailway, postgres, project, service, volume } from "railway/iac";
+import { defineRailway, postgres, preserve, project, service, volume } from "railway/iac";
 
 export default defineRailway(() => {
   const db = postgres("Postgres");
@@ -20,7 +20,7 @@ export default defineRailway(() => {
   });
 
   // Sharath's nanda-chapter-kit at a pinned commit. SQLite on the volume: one replica only.
-  const chapterData = volume("chapter-data", { sizeMB: 1024 });
+  const chapterData = volume("chapter-data", { region: "europe-west4-drams3a", sizeMB: 1024 });
   const chapter = service("chapter", {
     build: { builder: "DOCKERFILE", dockerfilePath: "Dockerfile" },
     healthcheck: "/health",
@@ -34,8 +34,9 @@ export default defineRailway(() => {
       CHAPTER_DOMAIN: "${{RAILWAY_PUBLIC_DOMAIN}}",
       ADMISSION_MODE: "council",
       COUNCIL_REQUIRED_M: "2",
-      // Encrypts the chapter key on the volume. Generated once, kept in Railway only.
-      CHAPTER_SEED_PASSPHRASE: { generator: "${{secret(48)}}", isSealed: true },
+      // Encrypts the chapter key on the volume. Generated on first apply and kept in Railway
+      // only. Never regenerate it: the node could no longer read its own identity.
+      CHAPTER_SEED_PASSPHRASE: preserve(),
     },
   });
 
