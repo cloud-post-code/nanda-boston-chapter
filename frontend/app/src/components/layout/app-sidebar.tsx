@@ -16,11 +16,13 @@ import {
   SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar'
-import { navGroups } from './nav-data'
+import { adminNavGroup, navGroups } from './nav-data'
 import { NavGroup } from './nav-group'
 
 export function AppSidebar() {
-  const { agent_ready: agentReady } = useSession()
+  const { agent_ready: agentReady, member } = useSession()
+  const groups =
+    member.role === 'admin' ? [...navGroups, adminNavGroup] : navGroups
   return (
     <Sidebar collapsible='icon'>
       <SidebarHeader>
@@ -28,7 +30,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarSeparator className='mx-0' />
       <SidebarContent>
-        {navGroups.map((group) => (
+        {groups.map((group) => (
           <NavGroup key={group.title} {...group} locked={!agentReady} />
         ))}
       </SidebarContent>

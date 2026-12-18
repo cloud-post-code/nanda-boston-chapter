@@ -15,6 +15,7 @@ form, and use every chapter feature from the agent or the dashboard.
 | 6 | Agent-first dashboard: Agent Hub, gate, module pages | `docs/features/agent-first-dashboard` |
 | 7 | Public site and Railway packaging: landing page, chapter node, service configs | `docs/features/public-site-and-deploy` |
 | 8 | One site: landing page and dashboard on one address, one service | `docs/features/single-site` |
+| 9 | Static homepage on GitHub Pages with a name-and-email join form and an organiser list | `docs/features/static-join-site` |
 
 Exit: all eight proofs pass locally; the two services are ready to deploy.
 

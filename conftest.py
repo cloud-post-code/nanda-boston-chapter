@@ -122,13 +122,23 @@ def launch_app() -> Callable[[dict[str, str]], tuple[subprocess.Popen[bytes], st
 
 
 @pytest.fixture(scope="session")
-def app_url(tmp_path_factory: pytest.TempPathFactory, fake_index_url: str) -> Iterator[str]:
+def static_origin() -> str:
+    """Where the static site will be served; chosen first so the app can allow it."""
+    return f"http://127.0.0.1:{free_port()}"
+
+
+@pytest.fixture(scope="session")
+def app_url(
+    tmp_path_factory: pytest.TempPathFactory, fake_index_url: str, static_origin: str
+) -> Iterator[str]:
     db = tmp_path_factory.mktemp("db") / "proof.db"
     env = {
         "DATABASE_URL": f"sqlite:///{db}",
         "AUTO_CREATE_SCHEMA": "true",
         "NANDA_INDEX_API_URL": fake_index_url,
         "SITE_DIR": str(SITE_DIR),
+        "ADMIN_EMAILS": "organiser@example.com",
+        "JOIN_ORIGINS": static_origin,
     }
     if (DIST_DIR / "index.html").is_file():
         env["FRONTEND_DIST"] = str(DIST_DIR)
@@ -224,6 +234,23 @@ def dashboard_url(app_url: str) -> str:
 def site_url(app_url: str) -> str:
     """The landing page: the same app, at its root."""
     return app_url
+
+
+@pytest.fixture(scope="session")
+def static_site_url(
+    tmp_path_factory: pytest.TempPathFactory, app_url: str, static_origin: str
+) -> Iterator[str]:
+    """The static site, built by the real script and served on its own origin."""
+    out = tmp_path_factory.mktemp("static-site")
+    build = [sys.executable, str(ROOT / "scripts" / "build_static_site.py")]
+    subprocess.run([*build, "--api-url", app_url, "--out", str(out)], check=True)
+    port = static_origin.rsplit(":", 1)[1]
+    cmd = [sys.executable, "-m", "http.server", port, "--bind", "127.0.0.1"]
+    proc = subprocess.Popen(cmd, cwd=out, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    wait_for(f"{static_origin}/index.html")
+    yield static_origin
+    proc.terminate()
+    proc.wait(timeout=10)
 
 
 @pytest.fixture(scope="session")

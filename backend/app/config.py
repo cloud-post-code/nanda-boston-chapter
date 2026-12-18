@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     rate_auth_per_min: int = 30
     frontend_dist: str = ""
     site_dir: str = ""
+    join_origins: str = ""
     muse_url: str = ""
     instinct_url: str = ""
     nanda_index_skill_url: str = "https://my.nandaindex.org/SKILL.md"
@@ -39,6 +40,11 @@ class Settings(BaseSettings):
     @property
     def cookie_secure(self) -> bool:
         return self.app_url.startswith("https://")
+
+    @property
+    def join_origin_list(self) -> list[str]:
+        """Other sites whose pages may post the join form here."""
+        return [o.strip().rstrip("/") for o in self.join_origins.split(",") if o.strip()]
 
     @property
     def admin_email_set(self) -> set[str]:

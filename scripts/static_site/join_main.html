@@ -1,0 +1,37 @@
+  <main id="main">
+    <section id="join-form" class="section join-section">
+      <div class="container container-narrow join-card">
+        <p class="eyebrow">Boston chapter</p>
+        <h1 class="join-title">Join the chapter</h1>
+        <p class="join-lead">Leave your name and email and you are in. No account, no password.</p>
+
+        <form id="join" class="join-form" novalidate>
+          <div class="join-field">
+            <label for="join-name">Name</label>
+            <input id="join-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="join-name-error">
+            <p id="join-name-error" class="join-error" data-error-for="name" hidden>Enter your name.</p>
+          </div>
+          <div class="join-field">
+            <label for="join-email">Email</label>
+            <input id="join-email" name="email" type="email" autocomplete="email" maxlength="320" required aria-describedby="join-email-error">
+            <p id="join-email-error" class="join-error" data-error-for="email" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="join-trap" aria-hidden="true">
+            <label for="join-website">Leave this empty</label>
+            <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit">Join the chapter</button>
+          <p class="join-note">We use your details only to contact you about the Boston chapter.</p>
+          <p id="join-failed" class="join-error" role="alert" hidden>That did not go through. Check your connection and try again.</p>
+        </form>
+
+        <div id="join-done" class="join-done" data-testid="join-done" role="status" tabindex="-1" hidden>
+          <h2>You are in<span id="join-done-name"></span>.</h2>
+          <p>Thanks for joining the Boston chapter. We will be in touch at <strong id="join-done-email"></strong>.</p>
+          <a class="btn btn-outline" href="index.html#events">See upcoming events</a>
+        </div>
+
+        <noscript><p class="join-error">This form needs JavaScript. Turn it on to join.</p></noscript>
+      </div>
+    </section>
+  </main>

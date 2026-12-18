@@ -16,6 +16,8 @@ export default defineRailway(() => {
       CHAPTER_NODE_URL: "https://${{chapter.RAILWAY_PUBLIC_DOMAIN}}",
       CHAPTER_ID: "boston",
       CHAPTER_NAME: "Project NANDA Boston",
+      // The static site on GitHub Pages may post its join form here.
+      JOIN_ORIGINS: "https://cloud-post-code.github.io",
     },
   });
 

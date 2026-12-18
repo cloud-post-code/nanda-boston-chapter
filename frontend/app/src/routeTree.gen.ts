@@ -22,6 +22,7 @@ import { Route as AuthenticatedMembersRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedPollsRouteImport } from './routes/_authenticated/polls'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedSignupsRouteImport } from './routes/_authenticated/signups'
 import { Route as AuthenticatedStartupsRouteImport } from './routes/_authenticated/startups'
 
 const IndexRoute = IndexRouteImport.update({
@@ -88,6 +89,11 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSignupsRoute = AuthenticatedSignupsRouteImport.update({
+  id: '/signups',
+  path: '/signups',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedStartupsRoute = AuthenticatedStartupsRouteImport.update({
   id: '/startups',
   path: '/startups',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/messages': typeof AuthenticatedMessagesRoute
   '/polls': typeof AuthenticatedPollsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
 }
 export interface FileRoutesByTo {
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/messages': typeof AuthenticatedMessagesRoute
   '/polls': typeof AuthenticatedPollsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
 }
 export interface FileRoutesById {
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/polls': typeof AuthenticatedPollsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/signups': typeof AuthenticatedSignupsRoute
   '/_authenticated/startups': typeof AuthenticatedStartupsRoute
 }
 export interface FileRouteTypes {
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/messages'
     | '/polls'
     | '/profile'
+    | '/signups'
     | '/startups'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/messages'
     | '/polls'
     | '/profile'
+    | '/signups'
     | '/startups'
   id:
     | '__root__'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/_authenticated/messages'
     | '/_authenticated/polls'
     | '/_authenticated/profile'
+    | '/_authenticated/signups'
     | '/_authenticated/startups'
   fileRoutesById: FileRoutesById
 }
@@ -290,6 +302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/signups': {
+      id: '/_authenticated/signups'
+      path: '/signups'
+      fullPath: '/signups'
+      preLoaderRoute: typeof AuthenticatedSignupsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/startups': {
       id: '/_authenticated/startups'
       path: '/startups'
@@ -310,6 +329,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
   AuthenticatedPollsRoute: typeof AuthenticatedPollsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSignupsRoute: typeof AuthenticatedSignupsRoute
   AuthenticatedStartupsRoute: typeof AuthenticatedStartupsRoute
 }
 
@@ -323,6 +343,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedPollsRoute: AuthenticatedPollsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSignupsRoute: AuthenticatedSignupsRoute,
   AuthenticatedStartupsRoute: AuthenticatedStartupsRoute,
 }
 

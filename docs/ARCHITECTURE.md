@@ -73,6 +73,16 @@ Plain HTML, CSS and JS in `site/`, no build step. The app serves it
 
 The Agent Hub is `/hub`. The dashboard links to `/` with a full page load.
 
+## Static site (GitHub Pages)
+
+`scripts/build_static_site.py` builds a static-only copy of the landing page from
+`site/` with a join form (name and email) in place of sign-up and sign-in. It is
+published from its own repository on GitHub Pages. The form posts to
+`POST /api/join` on the app, which stores a `join_requests` row; the app allows that
+cross-site call only from `JOIN_ORIGINS` and never with cookies. Organisers read the
+list through the admin-only `list_join_requests` action (dashboard page
+`/signups`). The list is never part of the static site.
+
 ## Chapter node
 
 Not forked. `chapter/Dockerfile` installs the kit from the pinned commit and

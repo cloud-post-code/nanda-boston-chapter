@@ -63,6 +63,14 @@
       "priority": 8,
       "status": "passing",
       "notes": "Proof 8/8 in Chromium against one app process, gate PASS, evaluator PASS. Live on Railway."
+    },
+    {
+      "id": "static-join-site",
+      "feature_dir": "docs/features/static-join-site",
+      "proof": "docs/features/static-join-site/PROOF.md",
+      "priority": 9,
+      "status": "in_progress",
+      "notes": ""
     }
   ]
 }

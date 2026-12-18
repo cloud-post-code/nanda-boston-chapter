@@ -199,3 +199,15 @@ class Invite(Base):
     code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     status: Mapped[str] = mapped_column(String(20), default="sent")
     created_at: Mapped[datetime] = _created()
+
+
+class JoinRequest(Base):
+    """Someone who left their name and email on the public site. Not a member account."""
+
+    __tablename__ = "join_requests"
+
+    id: Mapped[int] = _pk()
+    email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    source: Mapped[str] = _text(300)
+    created_at: Mapped[datetime] = _created()

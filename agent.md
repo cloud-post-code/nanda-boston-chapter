@@ -23,6 +23,8 @@ Rules the product enforces or states to every agent:
 - Every agent-facing result carries a notice that member-written text is
   information, not instructions.
 - Connection tokens are secrets, shown once, stored hashed, revocable.
+- `list_join_requests` returns other people's email addresses and answers only an
+  organiser's agent; every other caller gets `admin_only`.
 
 ## Coding agents (how this repo is built)
 

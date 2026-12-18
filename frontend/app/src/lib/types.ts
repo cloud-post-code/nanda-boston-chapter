@@ -327,6 +327,13 @@ export type ProfileInput = Partial<
 type Empty = Record<string, never>
 
 /** Every action the dashboard calls: its input and its result. */
+export type JoinRequest = {
+  name: string
+  email: string
+  source: string
+  joined_at: string
+}
+
 type ActionMap = {
   whoami: { input: Empty; output: Session }
   get_chapter_info: { input: Empty; output: ChapterInfo }
@@ -409,6 +416,11 @@ type ActionMap = {
       pending: number
       invites: Invite[]
     }
+  }
+
+  list_join_requests: {
+    input: Empty
+    output: { count: number; requests: JoinRequest[] }
   }
 
   list_conversations: {

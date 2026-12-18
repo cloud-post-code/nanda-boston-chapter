@@ -73,6 +73,18 @@ railway up ./chapter --path-as-root --service chapter
 Then attach domains, and register the chapter node on the NANDA Index
 (`nanda-chapter index register`, DNS TXT challenge, `index verify`).
 
+## Static site on GitHub Pages
+
+A static-only copy of the landing page, with a name-and-email join form in place of accounts.
+
+```bash
+.venv/bin/python scripts/build_static_site.py \\
+  --api-url https://app-production-d97fcf01.up.railway.app --out static-site
+```
+
+Push the contents of `static-site/` to the Pages repository. The app must list the Pages
+address in `JOIN_ORIGINS`. Organisers see who joined under **Join requests** in the dashboard.
+
 ## Credits
 
 The chapter node and the chapter protocol are Sharath VC's work (MIT). Logos and

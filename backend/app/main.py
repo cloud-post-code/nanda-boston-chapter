@@ -5,17 +5,19 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from config import get_settings
 from domain import models  # noqa: F401  (registers tables)
 from infra.db import Base, get_engine
-from routes import actions, agent_hub, auth, mcp, public
+from routes import actions, agent_hub, auth, join, mcp, public
 from services import (  # noqa: F401
     actions_community,
     actions_index,
     actions_people,
     actions_profile,
+    join_requests,
 )
 from services.registry import ActionError
 
@@ -75,7 +77,15 @@ def create_app() -> FastAPI:
     async def action_error(_: Request, exc: ActionError) -> JSONResponse:
         return JSONResponse({"detail": exc.as_detail()}, status_code=exc.status)
 
-    for module in (public, auth, agent_hub, actions, mcp):
+    if settings.join_origin_list:
+        # The static site posts its join form from another origin. No cookies cross over.
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.join_origin_list,
+            allow_methods=["POST"],
+            allow_headers=["content-type"],
+        )
+    for module in (public, auth, agent_hub, actions, mcp, join):
         app.include_router(module.router)
     site, dist = _served(settings.site_dir), _served(settings.frontend_dist)
     if site is not None or dist is not None:

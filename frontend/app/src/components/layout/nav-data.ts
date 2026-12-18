@@ -2,6 +2,7 @@ import {
   Bot,
   CalendarDays,
   ChartColumn,
+  ClipboardList,
   Globe,
   MessageSquare,
   Rocket,
@@ -33,11 +34,17 @@ export const navGroups: NavGroup[] = [
   },
 ]
 
+/** Shown only to chapter organisers. */
+export const adminNavGroup: NavGroup = {
+  title: 'Organisers',
+  items: [{ title: 'Join requests', url: '/signups', icon: ClipboardList }],
+}
+
 /** Breadcrumb titles for every dashboard route. */
 export const pageTitles: Record<string, string> = {
   '/profile': 'Profile',
   ...Object.fromEntries(
-    navGroups.flatMap((group) =>
+    [...navGroups, adminNavGroup].flatMap((group) =>
       group.items.map((item) => [item.url, item.title])
     )
   ),

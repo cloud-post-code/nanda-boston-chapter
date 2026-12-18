@@ -1,7 +1,12 @@
 {
   "name": "nanda-boston-chapter",
   "private": true,
-  "description": "Tooling for the Railway configuration in .railway/railway.ts",
+  "description": "Railway configuration tooling, and one place to lint, test and build the dashboard",
+  "scripts": {
+    "lint": "pnpm --dir frontend/app lint",
+    "test": "pnpm --dir frontend/app test",
+    "build": "pnpm --dir frontend/app build"
+  },
   "devDependencies": {
     "railway": "3.26.0"
   }
