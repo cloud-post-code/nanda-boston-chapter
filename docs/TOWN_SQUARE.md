@@ -2,6 +2,28 @@
 
 This document describes the Town Square feature for the NANDA Boston chapter, designed for the Jan 7, 2027 kickoff event: "Your agent picks who you meet."
 
+## Railway Deployment (Anthropic + Claude Haiku)
+
+For production deployment on Railway with Anthropic, set this single environment variable:
+
+```
+ANTHROPIC_API_KEY=sk-ant-api03-...your-key-here...
+```
+
+That's it! The system auto-detects Anthropic when `ANTHROPIC_API_KEY` is set and uses **Claude Haiku 4.5** (`claude-haiku-4-5-20251001`) by default.
+
+### Optional Overrides
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `TOWN_LLM_MODEL` | Use a different Claude model | `claude-haiku-5-5` |
+| `TOWN_LLM_PROVIDER` | Force a specific provider | `anthropic` |
+| `TOWN_LLM_API_KEY` | Override the API key | (overrides `ANTHROPIC_API_KEY`) |
+
+For local development without an API key, leave all LLM variables unset to use mock mode.
+
+---
+
 ## Overview
 
 Town Square enables live networking events where:
@@ -28,11 +50,24 @@ Town Square enables live networking events where:
 
 ## Environment Variables
 
+### Quick Setup (Recommended for Railway)
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key | Yes (for production) |
+
+When `ANTHROPIC_API_KEY` is set, the system automatically:
+- Sets provider to `anthropic`
+- Uses model `claude-haiku-4-5-20251001` (Claude Haiku 4.5)
+
+### Full Configuration Reference
+
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `TOWN_LLM_PROVIDER` | LLM provider for server-side compute: `mock`, `openai`, `anthropic`, `xai` | `mock` |
-| `TOWN_LLM_API_KEY` | API key for the chosen LLM provider | (none) |
-| `TOWN_LLM_MODEL` | Model name to use | (provider default) |
+| `ANTHROPIC_API_KEY` | Anthropic API key (auto-detects provider) | (none) |
+| `TOWN_LLM_PROVIDER` | Force provider: `mock`, `openai`, `anthropic`, `xai` | Auto-detect or `mock` |
+| `TOWN_LLM_API_KEY` | Override API key (takes precedence over `ANTHROPIC_API_KEY`) | (none) |
+| `TOWN_LLM_MODEL` | Model name | `claude-haiku-4-5-20251001` for Anthropic |
 | `TOWN_LLM_BASE_URL` | Custom API base URL for OpenAI-compatible providers | (provider default) |
 
 The `mock` provider uses deterministic heuristics and requires no API key, making it suitable for testing and demos.

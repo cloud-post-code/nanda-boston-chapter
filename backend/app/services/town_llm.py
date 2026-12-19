@@ -2,6 +2,11 @@
 
 Supports OpenAI, Anthropic, xAI/Grok via environment variables.
 Falls back to deterministic mock/heuristic mode when no API key is set.
+
+Anthropic Configuration:
+- Set ANTHROPIC_API_KEY (or TOWN_LLM_API_KEY) with your API key
+- If ANTHROPIC_API_KEY is set and TOWN_LLM_PROVIDER is unset, defaults to "anthropic"
+- Default model: claude-haiku-4-5-20251001 (Claude Haiku 4.5)
 """
 
 import json
@@ -14,13 +19,47 @@ from sqlalchemy.orm import Session
 
 from services import town_square as ts
 
+# Default Anthropic model - Claude Haiku 4.5 (current as of Dec 2026)
+# See: https://platform.claude.com/docs/en/models/haiku-4-5/overview
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5-20251001"
+
 
 def _get_provider_config() -> dict[str, Any]:
-    """Get LLM provider configuration from environment."""
-    provider = os.environ.get("TOWN_LLM_PROVIDER", "mock")
+    """Get LLM provider configuration from environment.
+    
+    Priority for API key:
+    1. TOWN_LLM_API_KEY (explicit override)
+    2. ANTHROPIC_API_KEY (when provider is anthropic or auto-detected)
+    
+    Provider auto-detection:
+    - If TOWN_LLM_PROVIDER is set, use it
+    - If ANTHROPIC_API_KEY is set (and TOWN_LLM_PROVIDER is not), default to "anthropic"
+    - Otherwise, default to "mock"
+    """
+    explicit_provider = os.environ.get("TOWN_LLM_PROVIDER", "")
+    town_api_key = os.environ.get("TOWN_LLM_API_KEY", "")
+    anthropic_api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    
+    # Determine provider
+    if explicit_provider:
+        provider = explicit_provider
+    elif anthropic_api_key:
+        # Auto-detect Anthropic when ANTHROPIC_API_KEY is set
+        provider = "anthropic"
+    else:
+        provider = "mock"
+    
+    # Determine API key (TOWN_LLM_API_KEY takes precedence)
+    if town_api_key:
+        api_key = town_api_key
+    elif provider == "anthropic" and anthropic_api_key:
+        api_key = anthropic_api_key
+    else:
+        api_key = ""
+    
     return {
         "provider": provider,
-        "api_key": os.environ.get("TOWN_LLM_API_KEY", ""),
+        "api_key": api_key,
         "model": os.environ.get("TOWN_LLM_MODEL", ""),
         "base_url": os.environ.get("TOWN_LLM_BASE_URL", ""),
     }
@@ -286,13 +325,23 @@ Who should I propose to meet?"""
 
 
 class AnthropicRunner:
-    """Anthropic Claude runner."""
+    """Anthropic Claude runner.
+    
+    Uses the Anthropic Messages API with Claude Haiku 4.5 by default.
+    API Reference: https://platform.claude.com/docs/en/api/messages/create
+    """
 
-    def __init__(self, api_key: str, model: str = "claude-3-haiku-20240307"):
+    def __init__(self, api_key: str, model: str = ""):
         self.api_key = api_key
-        self.model = model
+        self.model = model or DEFAULT_ANTHROPIC_MODEL
 
     def _chat(self, system: str, user: str) -> str:
+        """Call Anthropic Messages API.
+        
+        Request shape:
+        - Header: x-api-key (required), anthropic-version (required), Content-Type
+        - Body: model, max_tokens, system, messages (array of {role, content})
+        """
         import httpx
         response = httpx.post(
             "https://api.anthropic.com/v1/messages",
@@ -353,18 +402,27 @@ Needs: {', '.join(participant.get('needs', []))}"""
 
 
 def get_runner(provider: str = "", api_key: str = "", model: str = "", base_url: str = ""):
-    """Get the appropriate LLM runner based on configuration."""
+    """Get the appropriate LLM runner based on configuration.
+    
+    Provider resolution:
+    1. Explicit provider parameter
+    2. TOWN_LLM_PROVIDER env var
+    3. Auto-detect from ANTHROPIC_API_KEY
+    4. Fall back to "mock"
+    """
     config = _get_provider_config()
     provider = provider or config["provider"]
     api_key = api_key or config["api_key"]
     model = model or config["model"]
     base_url = base_url or config["base_url"]
+    
     if provider == "openai" and api_key:
         return OpenAIRunner(api_key, model or "gpt-4o-mini", base_url)
     elif provider == "anthropic" and api_key:
-        return AnthropicRunner(api_key, model or "claude-3-haiku-20240307")
+        return AnthropicRunner(api_key, model or DEFAULT_ANTHROPIC_MODEL)
     elif provider == "xai" and api_key:
         return OpenAIRunner(api_key, model or "grok-2", base_url or "https://api.x.ai/v1")
+    
     return MockLLMRunner()
 
 

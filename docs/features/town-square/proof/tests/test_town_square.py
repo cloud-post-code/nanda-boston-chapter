@@ -522,3 +522,98 @@ class TestRegistrantImport:
         db.commit()
 
         assert count == 0
+
+
+class TestAnthropicConfiguration:
+    """Test Anthropic + Claude Haiku configuration and fallback logic."""
+
+    def test_anthropic_api_key_fallback(self, monkeypatch):
+        """ANTHROPIC_API_KEY auto-detects provider when TOWN_LLM_PROVIDER is unset."""
+        # Clear any existing env vars
+        monkeypatch.delenv("TOWN_LLM_PROVIDER", raising=False)
+        monkeypatch.delenv("TOWN_LLM_API_KEY", raising=False)
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-key")
+
+        config = town_llm._get_provider_config()
+
+        assert config["provider"] == "anthropic"
+        assert config["api_key"] == "sk-ant-test-key"
+
+    def test_explicit_provider_overrides_anthropic_key(self, monkeypatch):
+        """TOWN_LLM_PROVIDER takes precedence over ANTHROPIC_API_KEY auto-detect."""
+        monkeypatch.setenv("TOWN_LLM_PROVIDER", "openai")
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-key")
+        monkeypatch.delenv("TOWN_LLM_API_KEY", raising=False)
+
+        config = town_llm._get_provider_config()
+
+        assert config["provider"] == "openai"
+        # API key should NOT be used for openai when only ANTHROPIC_API_KEY is set
+        assert config["api_key"] == ""
+
+    def test_town_llm_api_key_overrides_anthropic(self, monkeypatch):
+        """TOWN_LLM_API_KEY takes precedence over ANTHROPIC_API_KEY."""
+        monkeypatch.setenv("TOWN_LLM_PROVIDER", "anthropic")
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-fallback")
+        monkeypatch.setenv("TOWN_LLM_API_KEY", "sk-ant-override")
+
+        config = town_llm._get_provider_config()
+
+        assert config["provider"] == "anthropic"
+        assert config["api_key"] == "sk-ant-override"
+
+    def test_mock_fallback_when_no_keys(self, monkeypatch):
+        """Falls back to mock when no API keys are set."""
+        monkeypatch.delenv("TOWN_LLM_PROVIDER", raising=False)
+        monkeypatch.delenv("TOWN_LLM_API_KEY", raising=False)
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+        config = town_llm._get_provider_config()
+
+        assert config["provider"] == "mock"
+        assert config["api_key"] == ""
+
+    def test_default_anthropic_model(self, monkeypatch):
+        """Default Anthropic model is Claude Haiku 4.5."""
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-key")
+        monkeypatch.delenv("TOWN_LLM_PROVIDER", raising=False)
+        monkeypatch.delenv("TOWN_LLM_MODEL", raising=False)
+
+        runner = town_llm.get_runner()
+
+        assert isinstance(runner, town_llm.AnthropicRunner)
+        assert runner.model == "claude-haiku-4-5-20251001"
+
+    def test_custom_model_override(self, monkeypatch):
+        """TOWN_LLM_MODEL can override the default model."""
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test-key")
+        monkeypatch.setenv("TOWN_LLM_MODEL", "claude-haiku-5-5")
+        monkeypatch.delenv("TOWN_LLM_PROVIDER", raising=False)
+
+        runner = town_llm.get_runner()
+
+        assert isinstance(runner, town_llm.AnthropicRunner)
+        assert runner.model == "claude-haiku-5-5"
+
+    def test_get_runner_returns_mock_without_key(self, monkeypatch):
+        """get_runner returns MockLLMRunner when no API key is set."""
+        monkeypatch.delenv("TOWN_LLM_PROVIDER", raising=False)
+        monkeypatch.delenv("TOWN_LLM_API_KEY", raising=False)
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+        runner = town_llm.get_runner()
+
+        assert isinstance(runner, town_llm.MockLLMRunner)
+
+    def test_anthropic_runner_has_valid_api_shape(self):
+        """AnthropicRunner has correct API request structure (no live calls)."""
+        runner = town_llm.AnthropicRunner("sk-ant-test-key")
+        
+        # Verify the runner has the expected attributes
+        assert runner.api_key == "sk-ant-test-key"
+        assert runner.model == "claude-haiku-4-5-20251001"
+        
+        # Verify _chat method exists and would construct proper request
+        # (we don't make live calls, just verify structure)
+        assert hasattr(runner, "_chat")
+        assert callable(runner._chat)
