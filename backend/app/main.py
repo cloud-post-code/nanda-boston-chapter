@@ -11,12 +11,13 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from config import get_settings
 from domain import models  # noqa: F401  (registers tables)
 from infra.db import Base, get_engine
-from routes import actions, agent_hub, auth, join, mcp, public
+from routes import actions, agent_hub, auth, join, mcp, public, town_square
 from services import (  # noqa: F401
     actions_community,
     actions_index,
     actions_people,
     actions_profile,
+    actions_town,
     join_requests,
 )
 from services.registry import ActionError
@@ -85,7 +86,7 @@ def create_app() -> FastAPI:
             allow_methods=["POST"],
             allow_headers=["content-type"],
         )
-    for module in (public, auth, agent_hub, actions, mcp, join):
+    for module in (public, auth, agent_hub, actions, mcp, join, town_square):
         app.include_router(module.router)
     site, dist = _served(settings.site_dir), _served(settings.frontend_dist)
     if site is not None or dist is not None:

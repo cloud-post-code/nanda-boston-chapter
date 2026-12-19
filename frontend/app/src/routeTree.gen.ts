@@ -24,6 +24,7 @@ import { Route as AuthenticatedPollsRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSignupsRouteImport } from './routes/_authenticated/signups'
 import { Route as AuthenticatedStartupsRouteImport } from './routes/_authenticated/startups'
+import { Route as TownSquareSessionIdRouteImport } from './routes/town-square.$sessionId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -99,6 +100,11 @@ const AuthenticatedStartupsRoute = AuthenticatedStartupsRouteImport.update({
   path: '/startups',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const TownSquareSessionIdRoute = TownSquareSessionIdRouteImport.update({
+  id: '/town-square/$sessionId',
+  path: '/town-square/$sessionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
+  '/town-square/$sessionId': typeof TownSquareSessionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
+  '/town-square/$sessionId': typeof TownSquareSessionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/signups': typeof AuthenticatedSignupsRoute
   '/_authenticated/startups': typeof AuthenticatedStartupsRoute
+  '/town-square/$sessionId': typeof TownSquareSessionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -167,6 +176,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signups'
     | '/startups'
+    | '/town-square/$sessionId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signups'
     | '/startups'
+    | '/town-square/$sessionId'
   id:
     | '__root__'
     | '/'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/signups'
     | '/_authenticated/startups'
+    | '/town-square/$sessionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -207,6 +219,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   authSignInRoute: typeof authSignInRoute
   authSignUpRoute: typeof authSignUpRoute
+  TownSquareSessionIdRoute: typeof TownSquareSessionIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -316,6 +329,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStartupsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/town-square/$sessionId': {
+      id: '/town-square/$sessionId'
+      path: '/town-square/$sessionId'
+      fullPath: '/town-square/$sessionId'
+      preLoaderRoute: typeof TownSquareSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -355,6 +375,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   authSignInRoute: authSignInRoute,
   authSignUpRoute: authSignUpRoute,
+  TownSquareSessionIdRoute: TownSquareSessionIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

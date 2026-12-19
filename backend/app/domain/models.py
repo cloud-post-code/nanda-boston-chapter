@@ -211,3 +211,129 @@ class JoinRequest(Base):
     name: Mapped[str] = mapped_column(String(120))
     source: Mapped[str] = _text(300)
     created_at: Mapped[datetime] = _created()
+
+
+# =============================================================================
+# Town Square - Live agent group chat and breakout room engine
+# =============================================================================
+
+
+class TownSession(Base):
+    """A live Town Square event session where agents negotiate breakout rooms."""
+
+    __tablename__ = "town_sessions"
+
+    id: Mapped[int] = _pk()
+    event_id: Mapped[int | None] = mapped_column(
+        ForeignKey("events.id", ondelete="SET NULL"), index=True, default=None
+    )
+    title: Mapped[str] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(20), default="setup", index=True)
+    phase: Mapped[str] = mapped_column(String(30), default="idle")
+    room_count: Mapped[int] = mapped_column(Integer, default=10)
+    room_max_size: Mapped[int] = mapped_column(Integer, default=4)
+    meet_links_json: Mapped[str] = mapped_column(Text, default="{}")
+    phase_started_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    phase_deadline_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    intro_duration_secs: Mapped[int] = mapped_column(Integer, default=120)
+    negotiate_duration_secs: Mapped[int] = mapped_column(Integer, default=300)
+    nudge_duration_secs: Mapped[int] = mapped_column(Integer, default=60)
+    llm_provider: Mapped[str] = mapped_column(String(20), default="mock")
+    llm_model: Mapped[str] = mapped_column(String(100), default="")
+    created_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("members.id", ondelete="SET NULL"), default=None
+    )
+    created_at: Mapped[datetime] = _created()
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    locked_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+
+
+class TownParticipant(Base):
+    """An agent seated in a Town Square session, with its persona and room assignment."""
+
+    __tablename__ = "town_participants"
+
+    id: Mapped[int] = _pk()
+    session_id: Mapped[int] = _fk("town_sessions.id")
+    seat_key: Mapped[str] = mapped_column(String(64))
+    seat_key_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    luma_email: Mapped[str] = mapped_column(String(320), index=True)
+    luma_name: Mapped[str] = mapped_column(String(200))
+    agent_persona: Mapped[str] = _text()
+    agent_bio: Mapped[str] = mapped_column(Text, default="")
+    interests: Mapped[str] = mapped_column(Text, default="[]")
+    offers: Mapped[str] = mapped_column(Text, default="[]")
+    needs: Mapped[str] = mapped_column(Text, default="[]")
+    meet_instructions: Mapped[str] = mapped_column(Text, default="")
+    nanda_address: Mapped[str] = _text(320)
+    room_number: Mapped[int | None] = mapped_column(Integer, default=None)
+    room_assigned_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    room_reason: Mapped[str] = mapped_column(Text, default="")
+    is_server_driven: Mapped[bool] = mapped_column(Boolean, default=True)
+    last_seen_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    created_at: Mapped[datetime] = _created()
+
+
+class TownMessage(Base):
+    """A message in the shared Town Square group chat."""
+
+    __tablename__ = "town_messages"
+    __table_args__ = (UniqueConstraint("session_id", "message_id"),)
+
+    id: Mapped[int] = _pk()
+    session_id: Mapped[int] = _fk("town_sessions.id")
+    message_id: Mapped[str] = mapped_column(String(64))
+    sender_id: Mapped[int | None] = mapped_column(
+        ForeignKey("town_participants.id", ondelete="SET NULL"), default=None
+    )
+    sender_name: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(30), default="chat")
+    body: Mapped[str] = mapped_column(Text)
+    body_json: Mapped[str | None] = mapped_column(Text, default=None)
+    content_fingerprint: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = _created()
+
+
+class TownProposal(Base):
+    """A proposal for agents to meet in a breakout room."""
+
+    __tablename__ = "town_proposals"
+    __table_args__ = (UniqueConstraint("session_id", "proposal_id"),)
+
+    id: Mapped[int] = _pk()
+    session_id: Mapped[int] = _fk("town_sessions.id")
+    proposal_id: Mapped[str] = mapped_column(String(64))
+    proposer_id: Mapped[int] = _fk("town_participants.id")
+    target_id: Mapped[int] = _fk("town_participants.id")
+    room_number: Mapped[int | None] = mapped_column(Integer, default=None)
+    reason: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    accepted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, default=None)
+    created_at: Mapped[datetime] = _created()
+
+
+class TownEvent(Base):
+    """An event log entry for Town Square audit and replay."""
+
+    __tablename__ = "town_events"
+
+    id: Mapped[int] = _pk()
+    session_id: Mapped[int] = _fk("town_sessions.id")
+    observer: Mapped[str] = mapped_column(String(100))
+    kind: Mapped[str] = mapped_column(String(50))
+    subject: Mapped[str] = mapped_column(String(200))
+    detail_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = _created()
+
+
+class TownRegistrant(Base):
+    """A Luma registrant imported by organizers for a Town Square session."""
+
+    __tablename__ = "town_registrants"
+    __table_args__ = (UniqueConstraint("session_id", "email"),)
+
+    id: Mapped[int] = _pk()
+    session_id: Mapped[int] = _fk("town_sessions.id")
+    email: Mapped[str] = mapped_column(String(320))
+    name: Mapped[str] = mapped_column(String(200))
+    imported_at: Mapped[datetime] = _created()

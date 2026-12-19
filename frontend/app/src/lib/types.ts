@@ -437,3 +437,53 @@ type ActionMap = {
 export type ActionName = keyof ActionMap
 export type ActionInput<K extends ActionName> = ActionMap[K]['input']
 export type ActionOutput<K extends ActionName> = ActionMap[K]['output']
+
+// ---- Town Square -----------------------------------------------------------
+
+export type TownParticipant = {
+  id: number
+  name: string
+  persona: string
+  bio: string
+  interests: string[]
+  offers: string[]
+  needs: string[]
+  room_number: number | null
+  room_reason: string
+}
+
+export type TownMessage = {
+  id: number
+  message_id: string
+  sender_name: string
+  sender_id: number | null
+  kind: 'chat' | 'intro' | 'system' | 'proposal'
+  body: string
+  body_json: Record<string, unknown> | null
+  created_at: string
+}
+
+export type TownRoom = {
+  room_number: number
+  max_size: number
+  occupants: { id: number; name: string; reason: string }[]
+  is_full: boolean
+  meet_link: string
+}
+
+export type TownSessionState = {
+  id: number
+  title: string
+  status: 'setup' | 'open' | 'running' | 'locked'
+  phase: 'idle' | 'intro' | 'negotiate' | 'nudge' | 'locked'
+  phase_deadline_at: string | null
+  room_count: number
+  room_max_size: number
+  participants: TownParticipant[]
+  participant_count: number
+  rooms: TownRoom[]
+  messages: TownMessage[]
+  created_at: string
+  started_at: string | null
+  locked_at: string | null
+}

@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     nanda_index_skill_url: str = "https://my.nandaindex.org/SKILL.md"
     nanda_index_api_url: str = "https://api.nandaindex.org"
 
+    # Town Square LLM configuration
+    town_llm_provider: str = "mock"
+    town_llm_api_key: str = ""
+    town_llm_model: str = ""
+    town_llm_base_url: str = ""
+
     @property
     def sqlalchemy_url(self) -> str:
         url = self.database_url
