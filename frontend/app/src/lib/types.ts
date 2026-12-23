@@ -334,6 +334,36 @@ export type JoinRequest = {
   joined_at: string
 }
 
+export type DemoSubmission = {
+  id: number
+  name: string
+  email: string
+  organisation: string
+  demo_title: string
+  description: string
+  target_event: string
+  target_event_label: string
+  demo_url: string
+  notes: string
+  submitted_at: string
+}
+
+export type TargetEvent = {
+  id: string
+  label: string
+}
+
+export type SubmitDemoInput = {
+  name: string
+  email: string
+  organisation?: string
+  demo_title: string
+  description: string
+  target_event: string
+  demo_url?: string
+  notes?: string
+}
+
 type ActionMap = {
   whoami: { input: Empty; output: Session }
   get_chapter_info: { input: Empty; output: ChapterInfo }
@@ -421,6 +451,19 @@ type ActionMap = {
   list_join_requests: {
     input: Empty
     output: { count: number; requests: JoinRequest[] }
+  }
+
+  submit_demo: {
+    input: SubmitDemoInput
+    output: { submission: DemoSubmission }
+  }
+  list_demo_submissions: {
+    input: { target_event?: string }
+    output: {
+      count: number
+      submissions: DemoSubmission[]
+      target_events: TargetEvent[]
+    }
   }
 
   list_conversations: {

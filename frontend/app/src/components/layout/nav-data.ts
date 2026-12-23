@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Globe,
   MessageSquare,
+  Presentation,
   Rocket,
   UserPlus,
   Users,
@@ -30,6 +31,7 @@ export const navGroups: NavGroup[] = [
       { title: 'Messages', url: '/messages', icon: MessageSquare },
       { title: 'Polls', url: '/polls', icon: ChartColumn },
       { title: 'Invites', url: '/invites', icon: UserPlus },
+      { title: 'Submit Demo', url: '/submit-demo', icon: Presentation },
     ],
   },
 ]
@@ -37,7 +39,10 @@ export const navGroups: NavGroup[] = [
 /** Shown only to chapter organisers. */
 export const adminNavGroup: NavGroup = {
   title: 'Organisers',
-  items: [{ title: 'Join requests', url: '/signups', icon: ClipboardList }],
+  items: [
+    { title: 'Join requests', url: '/signups', icon: ClipboardList },
+    { title: 'Demo submissions', url: '/demo-submissions', icon: Presentation },
+  ],
 }
 
 /** Breadcrumb titles for every dashboard route. */

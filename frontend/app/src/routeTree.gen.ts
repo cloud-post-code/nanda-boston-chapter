@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as authSignInRouteImport } from './routes/(auth)/sign-in'
 import { Route as authSignUpRouteImport } from './routes/(auth)/sign-up'
 import { Route as AuthenticatedChapterRouteImport } from './routes/_authenticated/chapter'
+import { Route as AuthenticatedDemoSubmissionsRouteImport } from './routes/_authenticated/demo-submissions'
 import { Route as AuthenticatedEventsRouteImport } from './routes/_authenticated/events'
 import { Route as AuthenticatedGroupsRouteImport } from './routes/_authenticated/groups'
 import { Route as AuthenticatedHubRouteImport } from './routes/_authenticated/hub'
@@ -24,6 +25,7 @@ import { Route as AuthenticatedPollsRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedSignupsRouteImport } from './routes/_authenticated/signups'
 import { Route as AuthenticatedStartupsRouteImport } from './routes/_authenticated/startups'
+import { Route as AuthenticatedSubmitDemoRouteImport } from './routes/_authenticated/submit-demo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -49,6 +51,12 @@ const AuthenticatedChapterRoute = AuthenticatedChapterRouteImport.update({
   path: '/chapter',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDemoSubmissionsRoute =
+  AuthenticatedDemoSubmissionsRouteImport.update({
+    id: '/demo-submissions',
+    path: '/demo-submissions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEventsRoute = AuthenticatedEventsRouteImport.update({
   id: '/events',
   path: '/events',
@@ -99,12 +107,18 @@ const AuthenticatedStartupsRoute = AuthenticatedStartupsRouteImport.update({
   path: '/startups',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSubmitDemoRoute = AuthenticatedSubmitDemoRouteImport.update({
+  id: '/submit-demo',
+  path: '/submit-demo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/chapter': typeof AuthenticatedChapterRoute
+  '/demo-submissions': typeof AuthenticatedDemoSubmissionsRoute
   '/events': typeof AuthenticatedEventsRoute
   '/groups': typeof AuthenticatedGroupsRoute
   '/hub': typeof AuthenticatedHubRoute
@@ -115,12 +129,14 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
+  '/submit-demo': typeof AuthenticatedSubmitDemoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sign-in': typeof authSignInRoute
   '/sign-up': typeof authSignUpRoute
   '/chapter': typeof AuthenticatedChapterRoute
+  '/demo-submissions': typeof AuthenticatedDemoSubmissionsRoute
   '/events': typeof AuthenticatedEventsRoute
   '/groups': typeof AuthenticatedGroupsRoute
   '/hub': typeof AuthenticatedHubRoute
@@ -131,6 +147,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/signups': typeof AuthenticatedSignupsRoute
   '/startups': typeof AuthenticatedStartupsRoute
+  '/submit-demo': typeof AuthenticatedSubmitDemoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,6 +156,7 @@ export interface FileRoutesById {
   '/(auth)/sign-in': typeof authSignInRoute
   '/(auth)/sign-up': typeof authSignUpRoute
   '/_authenticated/chapter': typeof AuthenticatedChapterRoute
+  '/_authenticated/demo-submissions': typeof AuthenticatedDemoSubmissionsRoute
   '/_authenticated/events': typeof AuthenticatedEventsRoute
   '/_authenticated/groups': typeof AuthenticatedGroupsRoute
   '/_authenticated/hub': typeof AuthenticatedHubRoute
@@ -149,6 +167,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/signups': typeof AuthenticatedSignupsRoute
   '/_authenticated/startups': typeof AuthenticatedStartupsRoute
+  '/_authenticated/submit-demo': typeof AuthenticatedSubmitDemoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -157,6 +176,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/chapter'
+    | '/demo-submissions'
     | '/events'
     | '/groups'
     | '/hub'
@@ -167,12 +187,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signups'
     | '/startups'
+    | '/submit-demo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/sign-in'
     | '/sign-up'
     | '/chapter'
+    | '/demo-submissions'
     | '/events'
     | '/groups'
     | '/hub'
@@ -183,6 +205,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/signups'
     | '/startups'
+    | '/submit-demo'
   id:
     | '__root__'
     | '/'
@@ -190,6 +213,7 @@ export interface FileRouteTypes {
     | '/(auth)/sign-in'
     | '/(auth)/sign-up'
     | '/_authenticated/chapter'
+    | '/_authenticated/demo-submissions'
     | '/_authenticated/events'
     | '/_authenticated/groups'
     | '/_authenticated/hub'
@@ -200,6 +224,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/signups'
     | '/_authenticated/startups'
+    | '/_authenticated/submit-demo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -244,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/chapter'
       fullPath: '/chapter'
       preLoaderRoute: typeof AuthenticatedChapterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/demo-submissions': {
+      id: '/_authenticated/demo-submissions'
+      path: '/demo-submissions'
+      fullPath: '/demo-submissions'
+      preLoaderRoute: typeof AuthenticatedDemoSubmissionsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/events': {
@@ -316,11 +348,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStartupsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/submit-demo': {
+      id: '/_authenticated/submit-demo'
+      path: '/submit-demo'
+      fullPath: '/submit-demo'
+      preLoaderRoute: typeof AuthenticatedSubmitDemoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedChapterRoute: typeof AuthenticatedChapterRoute
+  AuthenticatedDemoSubmissionsRoute: typeof AuthenticatedDemoSubmissionsRoute
   AuthenticatedEventsRoute: typeof AuthenticatedEventsRoute
   AuthenticatedGroupsRoute: typeof AuthenticatedGroupsRoute
   AuthenticatedHubRoute: typeof AuthenticatedHubRoute
@@ -331,10 +371,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedSignupsRoute: typeof AuthenticatedSignupsRoute
   AuthenticatedStartupsRoute: typeof AuthenticatedStartupsRoute
+  AuthenticatedSubmitDemoRoute: typeof AuthenticatedSubmitDemoRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedChapterRoute: AuthenticatedChapterRoute,
+  AuthenticatedDemoSubmissionsRoute: AuthenticatedDemoSubmissionsRoute,
   AuthenticatedEventsRoute: AuthenticatedEventsRoute,
   AuthenticatedGroupsRoute: AuthenticatedGroupsRoute,
   AuthenticatedHubRoute: AuthenticatedHubRoute,
@@ -345,6 +387,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedSignupsRoute: AuthenticatedSignupsRoute,
   AuthenticatedStartupsRoute: AuthenticatedStartupsRoute,
+  AuthenticatedSubmitDemoRoute: AuthenticatedSubmitDemoRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

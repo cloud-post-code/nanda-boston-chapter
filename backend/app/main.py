@@ -17,6 +17,7 @@ from services import (  # noqa: F401
     actions_index,
     actions_people,
     actions_profile,
+    demo_submissions,
     join_requests,
 )
 from services.registry import ActionError

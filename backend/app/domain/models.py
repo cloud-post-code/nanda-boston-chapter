@@ -211,3 +211,23 @@ class JoinRequest(Base):
     name: Mapped[str] = mapped_column(String(120))
     source: Mapped[str] = _text(300)
     created_at: Mapped[datetime] = _created()
+
+
+class DemoSubmission(Base):
+    """A submission from someone who wants to present a demo at a chapter event."""
+
+    __tablename__ = "demo_submissions"
+
+    id: Mapped[int] = _pk()
+    member_id: Mapped[int | None] = mapped_column(
+        ForeignKey("members.id", ondelete="SET NULL"), index=True, nullable=True
+    )
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(320), index=True)
+    organisation: Mapped[str] = _text(200)
+    demo_title: Mapped[str] = mapped_column(String(200))
+    description: Mapped[str] = mapped_column(Text)
+    target_event: Mapped[str] = mapped_column(String(40))
+    demo_url: Mapped[str] = _text(500)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = _created()

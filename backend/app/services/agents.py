@@ -72,6 +72,16 @@ PROMPTS: list[dict[str, str]] = [
             "about my current work, propose updates, and apply the ones I approve."
         ),
     },
+    {
+        "id": "submit_demo",
+        "title": "Submit a demo",
+        "description": "Propose a demo of what you're building for the open agentic web.",
+        "prompt": (
+            "Using the {chapter} connection, help me submit a demo for a chapter event. "
+            "Ask about my project and what I want to present, fill in the submission form, "
+            "and submit once I confirm the details."
+        ),
+    },
 ]
 
 
